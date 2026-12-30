@@ -75,7 +75,7 @@
 /* Responsive para móviles */
 @media (max-width: 768px) {
     .floatingButton {
-        bottom: 5rem;
+        bottom: 1rem;
         right: 1rem;
         width: 46px;
         height: 46px;
@@ -89,7 +89,7 @@
 
 @media (max-width: 480px) {
     .floatingButton {
-        bottom: 5rem;
+        bottom: 1rem;
         width: 42px;
         height: 42px;
     }

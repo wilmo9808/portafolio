@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import styles from './ProjectImageCarousel.module.css'
 
@@ -46,16 +46,32 @@ const ProjectImageCarousel: React.FC<ProjectImageCarouselProps> = ({ images, tit
         }
     }
 
+    useEffect(() => {
+        if (!isLightboxOpen) return
+        const closeOnEscape = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') setIsLightboxOpen(false)
+        }
+        document.addEventListener('keydown', closeOnEscape)
+        return () => document.removeEventListener('keydown', closeOnEscape)
+    }, [isLightboxOpen])
+
     if (!images || images.length === 0) {
         return null
     }
 
     const lightboxContent = isLightboxOpen && createPortal(
-        <div className={styles.lightbox} onClick={handleLightboxClick}>
+        <div
+            className={styles.lightbox}
+            onClick={handleLightboxClick}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Imágenes de ${title}`}
+        >
             <button
                 className={styles.closeButton}
                 onClick={closeLightbox}
                 aria-label="Cerrar"
+                autoFocus
             >
                 ✕
             </button>
@@ -96,13 +112,18 @@ const ProjectImageCarousel: React.FC<ProjectImageCarouselProps> = ({ images, tit
     return (
         <>
             <div className={styles.carousel}>
-                <img
-                    src={images[currentIndex]}
-                    alt={`${title} - imagen ${currentIndex + 1}`}
-                    className={styles.image}
+                <button
+                    type="button"
+                    className={styles.imageButton}
                     onClick={openLightbox}
-                    style={{ cursor: 'pointer' }}
-                />
+                    aria-label={`Ampliar imagen ${currentIndex + 1} de ${title}`}
+                >
+                    <img
+                        src={images[currentIndex]}
+                        alt={`${title} - imagen ${currentIndex + 1}`}
+                        className={styles.image}
+                    />
+                </button>
 
                 {images.length > 1 && (
                     <>

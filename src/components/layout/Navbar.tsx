@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ROUTES } from '@/constants/routes'
 import ThemeToggle from '@/components/ui/ThemeToggle'
@@ -20,12 +20,21 @@ const Navbar: React.FC = () => {
         setIsOpen(false)
     }
 
+    useEffect(() => {
+        if (!isOpen) return
+        const closeOnEscape = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') setIsOpen(false)
+        }
+        document.addEventListener('keydown', closeOnEscape)
+        return () => document.removeEventListener('keydown', closeOnEscape)
+    }, [isOpen])
+
     return (
         <nav className={styles.navbar}>
             <div className="container">
                 <div className={styles.navContainer}>
                     <div className={styles.logoContainer}>
-                        <img src={profilePic} alt="Profile" className={styles.profilePic} />
+                        <img src={profilePic} alt="Foto de Wilson Molina" className={styles.profilePic} />
                         <Link to={ROUTES.HOME} className={styles.logo} onClick={handleLinkClick}>
                             {"<Dev />"}
                         </Link>
@@ -33,6 +42,10 @@ const Navbar: React.FC = () => {
                     <div className={styles.rightSection}>
                         <ThemeToggle />
                         <button
+                            type="button"
+                            aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
+                            aria-expanded={isOpen}
+                            aria-controls="menu-principal"
                             className={`${styles.hamburger} ${isOpen ? styles.active : ''}`}
                             onClick={() => setIsOpen(!isOpen)}
                         >
@@ -41,7 +54,7 @@ const Navbar: React.FC = () => {
                             <span></span>
                         </button>
                     </div>
-                    <ul className={`${styles.navLinks} ${isOpen ? styles.open : ''}`}>
+                    <ul id="menu-principal" className={`${styles.navLinks} ${isOpen ? styles.open : ''}`}>
                         {navItems.map((item) => (
                             <li key={item.path}>
                                 <Link
