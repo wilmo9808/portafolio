@@ -104,7 +104,6 @@
 
 .input:focus,
 .textarea:focus {
-    outline: none;
     border-color: var(--accent-primary);
     box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
 }
@@ -114,26 +113,9 @@
     border-color: var(--accent-danger);
 }
 
-.errorMessage {
-    display: block;
-    color: var(--accent-danger);
-    font-size: 0.875rem;
-    margin-top: 0.25rem;
-}
-
 .textarea {
     resize: vertical;
     min-height: 120px;
-}
-
-.successMessage {
-    margin-top: var(--spacing-md);
-    padding: var(--spacing-sm);
-    background-color: rgba(16, 185, 129, 0.1);
-    border: 1px solid var(--accent-secondary);
-    border-radius: var(--border-radius-md);
-    color: var(--accent-secondary);
-    text-align: center;
 }
 
 @media (max-width: 768px) {

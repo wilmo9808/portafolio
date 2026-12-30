@@ -11,7 +11,7 @@
 
 .content {
     display: grid;
-    grid-template-columns: 1fr 1.5fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
     gap: var(--spacing-xl);
     margin-bottom: var(--spacing-xl);
 }
@@ -76,10 +76,25 @@
     margin-bottom: var(--spacing-md);
 }
 
-.skillGrid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: var(--spacing-sm);
+.tagList {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+}
+
+.tag {
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 0.4rem 0.8rem;
+    color: var(--text-primary);
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.institution {
+    color: var(--text-secondary);
 }
 
 /* NUEVOS ESTILOS PARA EXPERIENCIA Y EDUCACIÓN */
@@ -129,7 +144,7 @@
 }
 
 .timelineDate {
-    color: var(--accent-primary);
+    color: var(--accent-text);
     font-size: 0.95rem;
     font-weight: 500;
     background-color: rgba(59, 130, 246, 0.1);
@@ -168,7 +183,7 @@
 /* Responsive */
 @media (max-width: 968px) {
     .content {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: var(--spacing-lg);
     }
 
@@ -182,10 +197,6 @@
 }
 
 @media (max-width: 768px) {
-    .skillGrid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
     .timelineHeader {
         flex-direction: column;
         gap: 0.5rem;
@@ -205,10 +216,6 @@
 }
 
 @media (max-width: 480px) {
-    .skillGrid {
-        grid-template-columns: 1fr;
-    }
-
     .timelineList li {
         font-size: 0.95rem;
     }

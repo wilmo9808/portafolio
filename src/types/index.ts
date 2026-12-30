@@ -1,22 +1,16 @@
 import React from 'react'
 
 export interface Project {
-    id: string | number
+    id: string
     title: string
     description: string
     technologies: string[]
     images?: string[]
-    imageUrl?: string
-    liveUrl: string
-    repoUrl: string
+    liveUrl?: string
+    repoUrl?: string
+    demoNote?: string
     featured: boolean
-}
-
-export interface Skill {
-    name: string
-    level: number
-    category: 'frontend' | 'backend' | 'database' | 'tools'
-    icon?: string
+    status: 'En vivo' | 'En desarrollo'
 }
 
 export interface ContactForm {
@@ -25,16 +19,16 @@ export interface ContactForm {
     message: string
 }
 
-export interface NavbarProps {
-    isOpen?: boolean
-    toggleMenu?: () => void
-}
-
-export interface ButtonProps {
+interface ButtonBaseProps {
     children: React.ReactNode
     variant?: 'primary' | 'secondary' | 'danger'
     size?: 'sm' | 'md' | 'lg'
-    onClick?: () => void
-    disabled?: boolean
-    type?: 'button' | 'submit' | 'reset'
 }
+
+/** Con `href` o `to` se renderiza como enlace; sin ellos, como botón. */
+export type ButtonProps = ButtonBaseProps &
+    (
+        | { href: string; download?: string; to?: never; onClick?: never; disabled?: never; type?: never }
+        | { to: string; href?: never; download?: never; onClick?: never; disabled?: never; type?: never }
+        | { href?: never; to?: never; download?: never; onClick?: () => void; disabled?: boolean; type?: 'button' | 'submit' | 'reset' }
+    )

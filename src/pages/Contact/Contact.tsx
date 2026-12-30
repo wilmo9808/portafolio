@@ -2,13 +2,8 @@ import React, { useState } from 'react'
 import Button from '@/components/ui/Button'
 import { validateEmail } from '@/utils/helpers'
 import { sendEmail } from '@/services/emailService'
+import { ContactForm } from '@/types'
 import styles from './Contact.module.css'
-
-interface FormData {
-    name: string
-    email: string
-    message: string
-}
 
 interface FormErrors {
     name?: string
@@ -17,7 +12,7 @@ interface FormErrors {
 }
 
 const Contact: React.FC = () => {
-    const [formData, setFormData] = useState<FormData>({
+    const [formData, setFormData] = useState<ContactForm>({
         name: '',
         email: '',
         message: '',
@@ -26,6 +21,7 @@ const Contact: React.FC = () => {
     const [errors, setErrors] = useState<FormErrors>({})
     const [isSubmitting, setIsSubmitting] = useState(false)
     const [submitSuccess, setSubmitSuccess] = useState(false)
+    const [submitError, setSubmitError] = useState('')
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target
@@ -65,24 +61,20 @@ const Contact: React.FC = () => {
         if (!validateForm()) return
 
         setIsSubmitting(true)
+        setSubmitSuccess(false)
+        setSubmitError('')
 
-        try {
-            // ✅ Enviar email con EmailJS
-            const success = await sendEmail(formData)
+        const success = await sendEmail(formData)
+        setIsSubmitting(false)
 
-            if (success) {
-                setSubmitSuccess(true)
-                setFormData({ name: '', email: '', message: '' })
+        if (success) {
+            setSubmitSuccess(true)
+            setFormData({ name: '', email: '', message: '' })
 
-                // Resetear mensaje de éxito después de 5 segundos
-                setTimeout(() => setSubmitSuccess(false), 5000)
-            } else {
-                alert('Error al enviar el mensaje. Intenta de nuevo.')
-            }
-        } catch (error) {
-            alert('Error inesperado. Por favor intenta más tarde.')
-        } finally {
-            setIsSubmitting(false)
+            // Resetear mensaje de éxito después de 5 segundos
+            setTimeout(() => setSubmitSuccess(false), 5000)
+        } else {
+            setSubmitError('Error al enviar el mensaje. Intenta de nuevo o escríbeme a molina9808@gmail.com.')
         }
     }
 
@@ -156,13 +148,15 @@ const Contact: React.FC = () => {
                                 type="text"
                                 id="name"
                                 name="name"
+                                aria-invalid={Boolean(errors.name)}
+                                aria-describedby={errors.name ? 'name-error' : undefined}
                                 value={formData.name}
                                 onChange={handleChange}
                                 className={`${styles.input} ${errors.name ? styles.error : ''}`}
                                 placeholder="Tu nombre"
                                 disabled={isSubmitting}
                             />
-                            {errors.name && <span className={styles.errorMessage}>{errors.name}</span>}
+                            {errors.name && <span id="name-error" className={styles.errorMessage}>{errors.name}</span>}
                         </div>
 
                         <div className={styles.formGroup}>
@@ -171,13 +165,15 @@ const Contact: React.FC = () => {
                                 type="email"
                                 id="email"
                                 name="email"
+                                aria-invalid={Boolean(errors.email)}
+                                aria-describedby={errors.email ? 'email-error' : undefined}
                                 value={formData.email}
                                 onChange={handleChange}
                                 className={`${styles.input} ${errors.email ? styles.error : ''}`}
                                 placeholder="tu@email.com"
                                 disabled={isSubmitting}
                             />
-                            {errors.email && <span className={styles.errorMessage}>{errors.email}</span>}
+                            {errors.email && <span id="email-error" className={styles.errorMessage}>{errors.email}</span>}
                         </div>
 
                         <div className={styles.formGroup}>
@@ -185,6 +181,8 @@ const Contact: React.FC = () => {
                             <textarea
                                 id="message"
                                 name="message"
+                                aria-invalid={Boolean(errors.message)}
+                                aria-describedby={errors.message ? 'message-error' : undefined}
                                 value={formData.message}
                                 onChange={handleChange}
                                 className={`${styles.textarea} ${errors.message ? styles.error : ''}`}
@@ -192,7 +190,7 @@ const Contact: React.FC = () => {
                                 rows={5}
                                 disabled={isSubmitting}
                             />
-                            {errors.message && <span className={styles.errorMessage}>{errors.message}</span>}
+                            {errors.message && <span id="message-error" className={styles.errorMessage}>{errors.message}</span>}
                         </div>
 
                         <Button
@@ -204,8 +202,14 @@ const Contact: React.FC = () => {
                             {isSubmitting ? 'Enviando...' : 'Enviar Mensaje'}
                         </Button>
 
+                        {submitError && (
+                            <div className={styles.errorMessage} role="alert">
+                                {submitError}
+                            </div>
+                        )}
+
                         {submitSuccess && (
-                            <div className={styles.successMessage}>
+                            <div className={styles.successMessage} role="status">
                                 ¡Mensaje enviado con éxito! Te contactaré pronto.
                             </div>
                         )}

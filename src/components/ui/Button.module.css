@@ -16,12 +16,12 @@
 
 /* Variantes */
 .primary {
-    background-color: var(--accent-primary);
+    background-color: var(--accent-strong);
     color: white;
 }
 
 .primary:hover:not(:disabled) {
-    background-color: #2563eb;
+    background-color: #1d4ed8;
     transform: translateY(-2px);
 }
 

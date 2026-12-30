@@ -1,12 +1,8 @@
 import emailjs from '@emailjs/browser'
+import { ContactForm } from '@/types'
 
-interface EmailData {
-    name: string
-    email: string
-    message: string
-}
-
-export const sendEmail = async (data: EmailData): Promise<boolean> => {
+/** Envía el mensaje del formulario con EmailJS. Devuelve `false` si el envío falla. */
+export const sendEmail = async (data: ContactForm): Promise<boolean> => {
     try {
         emailjs.init(import.meta.env.VITE_EMAILJS_PUBLIC_KEY)
 
@@ -18,16 +14,14 @@ export const sendEmail = async (data: EmailData): Promise<boolean> => {
             reply_to: data.email,
         }
 
-        const response = await emailjs.send(
+        await emailjs.send(
             import.meta.env.VITE_EMAILJS_SERVICE_ID,
             import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
             templateParams
         )
 
-        console.log('✅ Email enviado:', response)
         return true
-    } catch (error) {
-        console.error('❌ Error enviando email:', error)
+    } catch {
         return false
     }
 }

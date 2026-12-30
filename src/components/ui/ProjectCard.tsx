@@ -1,82 +1,75 @@
-import React from 'react'
+import React, { useId } from 'react'
+import { Project } from '@/types'
 import ProjectImageCarousel from './ProjectImageCarousel'
 import styles from './ProjectCard.module.css'
-
-interface Project {
-    id: string
-    title: string
-    description: string
-    technologies: string[]
-    images?: string[]
-    imageUrl?: string
-    liveUrl: string
-    repoUrl: string
-    featured?: boolean
-}
 
 interface ProjectCardProps {
     project: Project
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
-    const hasImages = project.images && project.images.length > 0
+    const titleId = useId()
+    const { title, images = [], liveUrl, repoUrl } = project
+    const hasImages = images.length > 0
+    const heading = <h2 id={titleId} className={styles.title}>{title}</h2>
 
     return (
-        <div className={styles.card}>
+        <article className={styles.card} aria-labelledby={titleId}>
             {hasImages ? (
-                <ProjectImageCarousel
-                    images={project.images!}
-                    title={project.title}
-                />
+                <ProjectImageCarousel images={images} title={title} />
             ) : (
-                project.imageUrl && (
-                    <div className={styles.imageContainer}>
-                        <img
-                            src={project.imageUrl}
-                            alt={project.title}
-                            className={styles.image}
-                        />
-                    </div>
-                )
+                <div className={styles.cover}>{heading}</div>
             )}
 
             <div className={styles.content}>
-                {project.featured && (
-                    <span className={styles.featuredBadge}>Destacado</span>
-                )}
-                <h3 className={styles.title}>{project.title}</h3>
-                <p className={styles.description}>{project.description}</p>
+                <div className={styles.badges}>
+                    {project.featured && <span className={styles.featuredBadge}>Destacado</span>}
+                    <span className={styles.status}>{project.status}</span>
+                </div>
 
-                <div className={styles.technologies}>
+                {hasImages && heading}
+
+                <div className={styles.summary}>
+                    <p className={styles.description}>{project.description}</p>
+                    {project.demoNote && <p className={styles.demoNote}>{project.demoNote}</p>}
+                </div>
+
+                <ul className={styles.technologies} aria-label="Tecnologías">
                     {project.technologies.map(tech => (
-                        <span key={tech} className={styles.tech}>
-                            {tech}
-                        </span>
+                        <li key={tech} className={styles.tech}>{tech}</li>
                     ))}
-                </div>
+                </ul>
 
-                <div className={styles.links}>
-                    <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={styles.link}
-                        onClick={(e) => e.stopPropagation()}
-                    >
-                        Ver Demo
-                    </a>
-                    <a
-                        href={project.repoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={styles.link}
-                        onClick={(e) => e.stopPropagation()}
-                    >
-                        Código
-                    </a>
-                </div>
+                {liveUrl || repoUrl ? (
+                    <div className={styles.links}>
+                        {liveUrl && (
+                            <a
+                                href={liveUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={styles.link}
+                                aria-label={`Ver demo de ${title} (se abre en una pestaña nueva)`}
+                            >
+                                Ver demo
+                            </a>
+                        )}
+                        {repoUrl && (
+                            <a
+                                href={repoUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={`${styles.link} ${styles.linkOutline}`}
+                                aria-label={`Código de ${title} (se abre en una pestaña nueva)`}
+                            >
+                                Código
+                            </a>
+                        )}
+                    </div>
+                ) : (
+                    <p className={styles.private}>Repositorio privado</p>
+                )}
             </div>
-        </div>
+        </article>
     )
 }
 
