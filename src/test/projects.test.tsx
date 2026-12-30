@@ -1,23 +1,22 @@
 import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import Projects from '@/pages/Projects/Projects'
-import { CITAS_URL, ORDENAYA_URL, PERFIL_URL, projects } from '@/data/projects'
+import { CITAS_URL, ORDENAYA_URL, projects } from '@/data/projects'
 
 describe('Proyectos', () => {
-    it('muestra los cuatro proyectos en el orden esperado', () => {
+    it('muestra los tres proyectos en el orden esperado', () => {
         render(<Projects />)
 
         const titles = screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent)
         expect(titles).toEqual([
             'OrdenaYa — pedidos para restaurantes',
             'Sistema de gestión de citas',
-            'Perfil accesible sin dependencias',
             'VentasBot',
         ])
     })
 
     it('usa las URLs de las constantes', () => {
-        expect(projects.map(p => p.liveUrl)).toEqual([ORDENAYA_URL, CITAS_URL, PERFIL_URL, undefined])
+        expect(projects.map(p => p.liveUrl)).toEqual([ORDENAYA_URL, CITAS_URL, undefined])
     })
 
     it('abre cada demo y repositorio con https, en pestaña nueva y con rel seguro', () => {

@@ -17,8 +17,7 @@ import ordenaReporte from '@/assets/images/dashboard-cajero-reporte-ordenaya.png
 import ordenaMenu from '@/assets/images/menu-ordenaya.png'
 
 export const ORDENAYA_URL = 'https://ordenaya-web-8h9o.onrender.com'
-export const CITAS_URL = 'https://REEMPLAZAR-CITAS.onrender.com'
-export const PERFIL_URL = 'https://wilmo9808.github.io/prueba-tecnica-perfil/'
+export const CITAS_URL = 'https://sistema-citas-w56x.onrender.com'
 
 export const projects: Project[] = [
     {
@@ -42,16 +41,6 @@ export const projects: Project[] = [
         images: [citasLogin, citasDashboard, citasCalendar, citasDocuments, citasPatients],
         liveUrl: CITAS_URL,
         repoUrl: 'https://github.com/wilmo9808/sistema-citas',
-        featured: false,
-        status: 'En vivo',
-    },
-    {
-        id: 'perfil-accesible',
-        title: 'Perfil accesible sin dependencias',
-        description: 'Un solo HTML con tema claro/oscuro accesible, filtros en vivo y colores de acento con contraste AA, validado con 37 pruebas en Playwright.',
-        technologies: ['HTML', 'CSS', 'JavaScript', 'Accesibilidad', 'Playwright'],
-        liveUrl: PERFIL_URL,
-        repoUrl: 'https://github.com/wilmo9808/prueba-tecnica-perfil',
         featured: false,
         status: 'En vivo',
     },

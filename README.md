@@ -53,5 +53,4 @@ equipo desde el que se despliega.
 
 - **OrdenaYa** — [demo](https://ordenaya-web-8h9o.onrender.com) · [código](https://github.com/wilmo9808/restaurant-app)
 - **Sistema de gestión de citas** — [código](https://github.com/wilmo9808/sistema-citas) (la URL de la demo está en `src/data/projects.ts`)
-- **Perfil accesible sin dependencias** — [demo](https://wilmo9808.github.io/prueba-tecnica-perfil/) · [código](https://github.com/wilmo9808/prueba-tecnica-perfil)
 - **VentasBot** — en desarrollo, repositorio privado
